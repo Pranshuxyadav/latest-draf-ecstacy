@@ -1,0 +1,37 @@
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body,#root{height:100%}
+body{background:#000;color:#fff;font-family:Inter,system-ui,sans-serif;overflow:hidden}
+#yt-host{position:fixed;right:0;bottom:0;width:200px;height:200px;opacity:0;pointer-events:none;z-index:-1}
+
+/* Light rays: full-screen, ABOVE the carousel so the beam falls on the ring */
+.rays{position:fixed;inset:0;z-index:5;pointer-events:none}
+
+/* Gate */
+.loader{position:fixed;inset:0;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;
+  gap:22px;padding-bottom:max(12vh,64px)}
+.bar{width:min(240px,60vw);height:2px;background:rgba(255,255,255,.14);border-radius:2px;overflow:hidden;transition:opacity .5s}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#3b82f6,#a855f7);transition:width .35s ease}
+.begin{font:600 16px/1 Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#fff;padding:17px 40px;border-radius:999px;
+  border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.04);backdrop-filter:blur(8px);cursor:not-allowed;opacity:.28;
+  transform:translateY(6px);transition:opacity .6s,transform .6s,box-shadow .6s,border-color .6s}
+.begin.ready{opacity:1;transform:none;cursor:pointer;border-color:rgba(168,85,247,.85);
+  box-shadow:0 0 28px rgba(168,85,247,.55),0 0 70px rgba(59,130,246,.35),inset 0 0 18px rgba(168,85,247,.25)}
+.begin.ready:hover{transform:scale(1.05)}
+
+/* Blackout + logo */
+.blackout{position:fixed;inset:0;background:#000;z-index:60;opacity:0;pointer-events:none;transition:opacity .7s ease}
+.blackout.on{opacity:1;pointer-events:all}
+.logo-stage{position:fixed;inset:0;background:#000;z-index:50;transition:opacity 1.1s ease}
+.logo-stage.out{opacity:0;pointer-events:none}
+.logo-hint{position:absolute;left:0;right:0;bottom:7vh;text-align:center;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:rgba(255,255,255,.35)}
+
+/* Site */
+.site{position:fixed;inset:0;z-index:10;animation:site-in 1.2s ease both}
+@keyframes site-in{from{opacity:0}to{opacity:1}}
+.top-right{position:absolute;top:max(18px,env(safe-area-inset-top));right:max(18px,env(safe-area-inset-right));z-index:20;display:flex;gap:10px;align-items:center}
+.brand{font:800 18px Montserrat,sans-serif;letter-spacing:.04em;background:linear-gradient(90deg,#a6f3fa,#d351b6);
+  -webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 10px rgba(211,81,182,.5))}
+.ig{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#fff;text-decoration:none;padding:9px 16px;border-radius:999px;
+  border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.05);backdrop-filter:blur(8px)}
+.carousel-wrap{position:absolute;left:0;right:0;bottom:0;top:30%;z-index:3}
+@media (max-width:760px){.carousel-wrap{top:24%}.brand{font-size:15px}}
